@@ -1,0 +1,6 @@
+
+.zed/
+.cache/
+build/
+build-win/
+compile_commands.json
