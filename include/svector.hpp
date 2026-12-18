@@ -7,7 +7,7 @@ struct Vec2D{
     float x{0.0f};
     float y{0.0f};
 
-    // + //
+    // addition //
     constexpr Vec2D operator+(const Vec2D& other_vec) const {return{x+other_vec.x,y+other_vec.y};}
     constexpr Vec2D& operator+=(const Vec2D& other_vec){
         x += other_vec.x;
@@ -15,7 +15,7 @@ struct Vec2D{
         return *this;
     }
 
-    // - //
+    // subtraction //
     constexpr Vec2D operator-(const Vec2D& other_vec) const {return{x-other_vec.x,y-other_vec.y};}
     constexpr Vec2D operator-() const {return{-x,-y};}  //unary minus
     constexpr Vec2D& operator-=(const Vec2D& other_vec){
@@ -24,7 +24,7 @@ struct Vec2D{
         return *this;
     }
 
-    // * //
+    // multiplication //
     constexpr Vec2D operator*(float scaler) const {return{x*scaler,y*scaler};}
     friend Vec2D operator*(float scaler, Vec2D vec) {return{scaler*vec.x,scaler*vec.y};}
     constexpr Vec2D operator*(const Vec2D& other_vec){return{x*other_vec.x,y*other_vec.y};}
@@ -34,7 +34,7 @@ struct Vec2D{
         return *this;
     }
 
-    // / //
+    // division //
     constexpr Vec2D operator/(float scaler) const {
         if(scaler != 0.0f){return{x/scaler,y/scaler};} //check for division by zero
         else{return{0.0f,0.0f};}
@@ -46,7 +46,7 @@ struct Vec2D{
         return *this;
     }
 
-    // == //
+    // equality //
     constexpr bool operator==(const Vec2D& other_vec) const {return x==other_vec.x && y==other_vec.y;}
     constexpr bool operator!=(const Vec2D& other_vec) const {return x!=other_vec.x || y!=other_vec.y;}
 
@@ -63,6 +63,9 @@ struct Vec2D{
     }
     float length() const {
         return std::sqrt(x*x + y*y);
+    }
+    constexpr float lengthsquared() const {
+        return x*x + y*y;
     }
     Vec2D normalize() const {
         float len = this->length();

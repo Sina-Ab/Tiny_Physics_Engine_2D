@@ -2,6 +2,8 @@
 #include "rigidbody2D.hpp"
 #include "svector.hpp"
 #include <array>
+#include <cstdlib>
+
 
 class Collider2D{
     private:
@@ -10,9 +12,27 @@ class Collider2D{
     public:
 };
 
+class Line2D{
+    private:
+        Vec2D m_start{};
+        Vec2D m_end{};
+        float m_slope{1.0f};
+
+    public:
+        Line2D(Vec2D i_start, Vec2D i_end): m_start{i_start}, m_end{i_end}{
+            m_slope = std::abs(i_start.y - i_end.y) / std::abs(i_start.x - i_end.x);
+        }
+
+        Vec2D getStart() const {return m_start;}
+        Vec2D getEnd() const {return m_end;}
+        float getSlope() const {return m_slope;}
+};
+
+
 class Circle2D{
     private:
         float m_radius{1.0f};
+        Rigidbody2D m_rigidbody{};
 
     public:
         Circle2D() = default;
@@ -20,6 +40,7 @@ class Circle2D{
         {}
 
         float getRadius() const {return m_radius;}
+        Vec2D getCenter() const {return m_rigidbody.position;}
 };
 
 class AABB{
